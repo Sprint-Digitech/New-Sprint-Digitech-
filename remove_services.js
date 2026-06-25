@@ -1,52 +1,57 @@
 const fs = require('fs');
-
 const filePath = 'src/app/page.tsx';
 let content = fs.readFileSync(filePath, 'utf8');
 
-const targetClass = 'elementor-element-8abfbd3 e-flex e-con-boxed e-con e-parent';
-const startIndex = content.indexOf('<div class=\\"elementor-element elementor-element-8abfbd3 e-flex e-con-boxed e-con e-parent\\"');
+const targetClass = 'elementor-element-5828680';
+let idx = content.indexOf(targetClass);
 
-if (startIndex === -1) {
-    console.log("Section not found");
-    process.exit();
+if (idx === -1) {
+  console.log("Could not find the target class");
+  process.exit(1);
 }
 
-console.log("Start index:", startIndex);
+// Walk back to find the starting <div
+let startIdx = content.lastIndexOf('<div', idx);
 
-// We need to find the matching closing </div>
-let currentIndex = startIndex;
-let depth = 0;
-while (currentIndex < content.length) {
-    let nextDivOpen = content.indexOf('<div', currentIndex);
-    let nextDivClose = content.indexOf('</div>', currentIndex);
+if (startIdx === -1) {
+  console.log("Could not find start div");
+  process.exit(1);
+}
 
-    if (nextDivOpen === -1 && nextDivClose === -1) break;
+// Now find the closing div
+let openDivs = 0;
+let i = startIdx;
+let endIdx = -1;
 
-    if (nextDivOpen !== -1 && nextDivOpen < nextDivClose) {
-        depth++;
-        currentIndex = nextDivOpen + 4;
-    } else if (nextDivClose !== -1) {
-        depth--;
-        currentIndex = nextDivClose + 6;
-        if (depth === 0) {
+while (i < content.length) {
+    if (content.startsWith('<div', i)) {
+        openDivs++;
+        i += 4;
+    } else if (content.startsWith('</div', i)) {
+        openDivs--;
+        if (openDivs === 0) {
+            endIdx = i + 6;
             break;
         }
+        i += 5;
     } else {
-        break;
+        i++;
     }
 }
 
-console.log("End index:", currentIndex);
-
-if (depth === 0) {
-    console.log("Found closing div! Length of section:", currentIndex - startIndex);
+if (endIdx !== -1) {
+    const sectionContent = content.substring(startIdx, endIdx);
+    console.log('Found container, length:', sectionContent.length);
+    console.log('Starts with:', sectionContent.substring(0, 100));
+    console.log('Ends with:', sectionContent.substring(sectionContent.length - 100));
     
-    // Perform replacement
-    const before = content.substring(0, startIndex);
-    const after = content.substring(currentIndex);
-    const newContent = before + after;
-    fs.writeFileSync(filePath, newContent, 'utf8');
-    console.log("Deleted section successfully!");
+    if (sectionContent.includes('Our Services')) {
+        const newContent = content.substring(0, startIdx) + content.substring(endIdx);
+        fs.writeFileSync(filePath, newContent, 'utf8');
+        console.log('Successfully removed the Our Services section!');
+    } else {
+        console.log('This container does not contain Our Services. aborting.');
+    }
 } else {
-    console.log("Could not find matching div, depth:", depth);
+    console.log('Could not find closing div');
 }

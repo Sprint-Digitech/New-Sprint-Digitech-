@@ -6,7 +6,7 @@ export default function RunScripts() {
     if ((window as any).__scriptsRun) return;
     (window as any).__scriptsRun = true;
 
-    const scripts = Array.from(document.querySelectorAll('script[data-managed="true"]'));
+    const scripts = Array.from(document.querySelectorAll('script[data-managed="true"]')) as HTMLScriptElement[];
     let promise = Promise.resolve();
 
     scripts.forEach(oldScript => {
