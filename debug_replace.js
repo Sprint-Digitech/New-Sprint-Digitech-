@@ -1,0 +1,10 @@
+const fs = require('fs');
+let content = fs.readFileSync('src/app/page.tsx', 'utf8');
+const devenderIdx = content.indexOf('Devender Jain');
+console.log("Devender idx:", devenderIdx);
+const startIdx = content.lastIndexOf('<div class="swiper-slide">', devenderIdx);
+console.log("Start idx:", startIdx);
+const nancyIdx = content.indexOf('Nancy Jain', devenderIdx);
+console.log("Nancy idx:", nancyIdx);
+const afterNancy = content.indexOf('</div>\\n\\t\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t\\t</div>\\n\\t\\t\\t\\t</div>', nancyIdx);
+console.log("After nancy:", afterNancy);
