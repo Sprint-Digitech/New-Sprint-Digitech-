@@ -388,10 +388,11 @@
 
 /* Custom Founder's Perspective Section Styles matching screenshots exactly */
 .custom-fnd-section {
-  background-color: #ffffff;
+  background-color: #000000;
   padding: 80px 20px;
-  color: #1a1a1a;
+  color: #ffffff;
   box-sizing: border-box;
+  font-family: 'Sora', sans-serif;
 }
 .custom-fnd-container {
   max-width: 1200px;
@@ -400,20 +401,24 @@
   flex-direction: column;
   align-items: center;
 }
-.custom-fnd-subheading {
-  display: block;
+.custom-fnd-badge {
+  display: inline-block;
+  background-color: #007bff;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 700;
-  color: #e59a44;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  margin-bottom: 20px;
   text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 .custom-fnd-title {
-  font-size: 36px;
+  font-size: 38px;
   font-weight: 800;
-  color: #1a1a1a;
+  color: #ffffff;
+  margin-top: 0;
   margin-bottom: 50px;
   text-align: center;
 }
@@ -424,124 +429,68 @@
   gap: 40px;
   width: 100%;
 }
-@media (min-width: 992px) {
+@media (min-width: 768px) {
   .custom-fnd-row {
     flex-direction: row;
     justify-content: center;
-    align-items: stretch;
-    gap: 0;
+    align-items: flex-start;
+    gap: 40px;
   }
 }
 .custom-fnd-col {
   flex: 1;
   display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 350px;
+}
+.custom-fnd-card {
+  display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
 }
-@media (min-width: 992px) {
-  .custom-fnd-col {
-    width: 50%;
-  }
-}
-.custom-fnd-circle-wrapper {
-  position: relative;
-  width: 320px;
-  height: 320px;
-  margin-bottom: 24px;
-}
-@media (min-width: 480px) {
-  .custom-fnd-circle-wrapper {
-    width: 350px;
-    height: 350px;
-  }
-}
-.custom-fnd-circle {
+.custom-fnd-image-wrapper {
   position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.3s ease;
+}
+.custom-fnd-card:hover .custom-fnd-image-wrapper {
+  border-color: #007bff;
 }
 .custom-fnd-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.4s ease;
 }
-.custom-fnd-circle:hover .custom-fnd-image {
+.custom-fnd-card:hover .custom-fnd-image {
   transform: scale(1.05);
 }
-.custom-fnd-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(18, 54, 114, 0.95);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  padding: 30px;
-  box-sizing: border-box;
-}
-.custom-fnd-circle:hover .custom-fnd-overlay {
-  opacity: 1;
-}
-.custom-fnd-overlay-content {
-  color: #ffffff;
-  text-align: center;
-}
-.custom-fnd-overlay-name {
+.custom-fnd-name {
   font-size: 22px;
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 12px 0;
-}
-.custom-fnd-overlay-text {
-  font-size: 14px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0;
-}
-@media (min-width: 480px) {
-  .custom-fnd-overlay-text {
-    font-size: 15px;
-  }
-}
-.custom-fnd-name {
-  font-size: 24px;
-  font-weight: 800;
-  color: #1a1a1a;
-  margin: 0 0 8px 0;
+  margin: 0 0 6px 0;
   text-align: center;
 }
 .custom-fnd-role {
   font-size: 15px;
-  font-weight: 600;
-  color: rgba(26, 26, 26, 0.6);
-  margin: 0;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 12px 0;
   text-align: center;
 }
-.custom-fnd-divider {
-  width: 100%;
-  height: 1px;
-  border-top: 1px dashed rgba(18, 54, 114, 0.2);
-  margin: 10px 0;
+.custom-fnd-line {
+  width: 30px;
+  height: 3px;
+  background-color: #007bff;
+  margin: 0 auto;
+  border-radius: 2px;
 }
-@media (min-width: 992px) {
-  .custom-fnd-divider {
-    width: 1px;
-    height: auto;
-    border-top: none;
-    border-left: 2px dotted rgba(18, 54, 114, 0.2);
-    margin: 0 40px;
-    align-self: stretch;
-  }
-}
-
