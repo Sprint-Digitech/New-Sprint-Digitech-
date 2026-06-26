@@ -203,6 +203,35 @@ export default function ClientScripts() {
           (window as any).jQuery(window).trigger('load');
         }
 
+        // Manual Swiper Initialization for Testimonials
+        if (typeof window !== 'undefined' && (window as any).Swiper) {
+          console.log("Initializing Swiper for custom testimonials slider...");
+          new (window as any).Swiper('.custom-tst-slider-wrapper .ekit-main-swiper', {
+            slidesPerView: 2,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+              delay: 3500,
+              disableOnInteraction: false,
+            },
+            pagination: {
+              el: '.custom-tst-slider-wrapper .swiper-pagination',
+              type: 'bullets',
+              clickable: true,
+            },
+            breakpoints: {
+              320: {
+                slidesPerView: 1,
+                spaceBetween: 10
+              },
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 30
+              }
+            }
+          });
+        }
+
         // Failsafe preloader hider
         const preloader = document.querySelector('.theme-preloader') as HTMLElement;
         if (preloader) {
