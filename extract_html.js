@@ -1,20 +1,28 @@
 const fs = require('fs');
-const content = fs.readFileSync('src/app/page.tsx', 'utf8');
+const path = require('path');
 
-// Find the string inside dangerouslySetInnerHTML
-const match = content.match(/dangerouslySetInnerHTML=\{\{\s*__html:\s*(["'`])([\s\S]*?)\1\s*\}\}/);
+const filePath = path.join(__dirname, 'src', 'app', 'about-us', 'page.tsx');
+let content = fs.readFileSync(filePath, 'utf8');
 
-if (match) {
-    let htmlContent = match[2];
-    
-    // Replace JS string escapes
-    htmlContent = htmlContent.replace(/\\n/g, '\n');
-    htmlContent = htmlContent.replace(/\\t/g, '\t');
-    htmlContent = htmlContent.replace(/\\"/g, '"');
-    htmlContent = htmlContent.replace(/\\\\/g, '\\');
-    
-    fs.writeFileSync('page_html.html', htmlContent);
-    console.log("HTML extracted to page_html.html");
+// Find the start of the __html string
+const searchStr = 'dangerouslySetInnerHTML={{ __html: "';
+let startIndex = content.indexOf(searchStr);
+if (startIndex !== -1) {
+  startIndex += searchStr.length;
+  // Find the end of the string. It's closed by " }}
+  // But wait, there are multiple dangerouslySetInnerHTML in the file (for CSS styles etc).
+  // We want the one after {/* Body content */}
+  const bodyContentStr = '{/* Body content */}';
+  const bodyIndex = content.indexOf(bodyContentStr);
+  startIndex = content.indexOf(searchStr, bodyIndex) + searchStr.length;
+  
+  let endIndex = content.indexOf('" }}', startIndex);
+  // Unescape the string
+  let html = content.substring(startIndex, endIndex);
+  html = html.replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\t/g, '\t');
+  
+  fs.writeFileSync(path.join(__dirname, 'about_body.html'), html, 'utf8');
+  console.log('Extracted about_body.html successfully.');
 } else {
-    console.log("No dangerouslySetInnerHTML found");
+  console.log('Could not find dangerouslySetInnerHTML');
 }
