@@ -1,0 +1,1 @@
+const fs = require("fs"); const file = "d:/Downloads/3DDigitech123 (2)/3DDigitech123/src/app/page.tsx"; let content = fs.readFileSync(file, "utf8"); content = content.replace("<h4>+</h4>\\n            <p>Revenue Generated</p>", "<h4>\\$1M+</h4>\\n            <p>Revenue Generated</p>"); fs.writeFileSync(file, content); console.log("Fixed $1M+ bug");
