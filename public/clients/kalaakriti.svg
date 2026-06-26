@@ -1,0 +1,14 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="100%" height="100%">
+  <!-- Mandala abstract representation -->
+  <g transform="translate(200, 30) scale(0.5)">
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#e08f30" stroke-width="6"/>
+    <path d="M 0,-40 Q 20,0 0,40 Q -20,0 0,-40" fill="none" stroke="#1d648b" stroke-width="4"/>
+    <path d="M -40,0 Q 0,20 40,0 Q 0,-20 -40,0" fill="none" stroke="#1d648b" stroke-width="4"/>
+    <path d="M -30,-30 Q 0,0 30,30" fill="none" stroke="#e08f30" stroke-width="4"/>
+    <path d="M -30,30 Q 0,0 30,-30" fill="none" stroke="#e08f30" stroke-width="4"/>
+  </g>
+  <!-- Text -->
+  <text x="200" y="70" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#1d648b" text-anchor="middle">The house of</text>
+  <text x="200" y="90" font-family="Georgia, serif" font-size="20" fill="#e08f30" text-anchor="middle">Kalaakriti</text>
+</svg>
