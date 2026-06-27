@@ -34,3 +34,224 @@
     padding-top: 15px !important;
     padding-bottom: 15px !important;
 }
+
+/* Floating WhatsApp Icon */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 40px;
+  right: 40px;
+  background-color: #25d366;
+  color: #FFF;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 3px #999;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float-up-down 2.5s ease-in-out infinite;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+.whatsapp-float svg {
+  fill: white;
+  width: 35px;
+  height: 35px;
+}
+.whatsapp-float:hover {
+  background-color: #128C7E;
+}
+@keyframes float-up-down {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+  .whatsapp-float svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+
+/* --- Theme Toggle Button --- */
+.theme-toggle-btn {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  background-color: #04326D;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 10000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  font-family: 'Sora', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-toggle-btn:hover {
+  background-color: #0038BD;
+  transform: translateY(-2px);
+}
+@media (max-width: 768px) {
+  .theme-toggle-btn {
+    bottom: 20px;
+    left: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+}
+
+/* --- DAY MODE CSS OVERRIDES --- */
+body.day-mode {
+  background-color: #B2BED6 !important; /* Mist Blue */
+  color: #051F2D !important; /* Midnight Blue */
+}
+
+/* --- Base Text Overrides --- */
+body.day-mode h1, 
+body.day-mode h2, 
+body.day-mode h3, 
+body.day-mode h4, 
+body.day-mode h5, 
+body.day-mode h6,
+body.day-mode .elementor-heading-title,
+body.day-mode .custom-wcu-title,
+body.day-mode .custom-fnd-title {
+  color: #04326D !important; /* Cobalt Blue */
+}
+
+body.day-mode p, 
+body.day-mode span,
+body.day-mode .elementor-text-editor,
+body.day-mode .custom-wcu-desc,
+body.day-mode .custom-fnd-role,
+body.day-mode .elementor-icon-box-description,
+body.day-mode .elementor-post__excerpt,
+body.day-mode .elementor-post-info__terms-list-item,
+body.day-mode .elementor-post__read-more {
+  color: #051F2D !important;
+}
+
+/* Fix Badges / Highlighted text in headings */
+body.day-mode h1 span, 
+body.day-mode h2 span,
+body.day-mode h3 span {
+  color: #0038BD !important; /* Persian Blue highlights */
+}
+
+/* --- Transparent Sections --- */
+/* Remove dark backgrounds from main layout sections */
+body.day-mode .elementor-section,
+body.day-mode .e-con,
+body.day-mode .elementor-background-overlay,
+body.day-mode .custom-wcu-section,
+body.day-mode .custom-fnd-section {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* --- Fix Cards (Services, Founders, Blogs, What We Do) --- */
+/* We force these elements to have a clean, day-mode appropriate background instead of remaining dark */
+body.day-mode .custom-wcu-card,
+body.day-mode .custom-fnd-card,
+body.day-mode .custom-wwd-card,
+body.day-mode .elementor-widget-icon-box .elementor-icon-box-wrapper,
+body.day-mode .awaiken-icon-box,
+body.day-mode .elementor-post,
+body.day-mode .awaiken-project-widget .awaiken-portfolio-grid-item__content {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid #97C6E0 !important;
+  box-shadow: 0 4px 15px rgba(0, 56, 189, 0.1) !important;
+  border-radius: 12px !important;
+}
+
+/* Ensure text inside cards is readable */
+body.day-mode .custom-fnd-card h3,
+body.day-mode .custom-fnd-card p,
+body.day-mode .elementor-widget-icon-box .elementor-icon-box-title,
+body.day-mode .elementor-widget-icon-box .elementor-icon-box-description {
+  color: #051F2D !important;
+}
+
+/* --- Buttons --- */
+body.day-mode .elementor-button,
+body.day-mode .custom-fnd-badge {
+  background-color: #0038BD !important; /* Persian Blue */
+  color: #ffffff !important;
+}
+body.day-mode .elementor-button:hover {
+  background-color: #04326D !important;
+}
+
+/* --- Header & Nav --- */
+body.day-mode .ekit-template-content-header,
+body.day-mode .ekit-template-content-header .elementor-section,
+body.day-mode .ekit-template-content-header .e-con {
+  background-color: #B2BED6 !important; /* Match Mist Blue background */
+}
+
+/* Force Nav Links to be readable (very high specificity) */
+body.day-mode .elementskit-navbar-nav > li > a,
+body.day-mode .elementskit-menu-container .elementskit-navbar-nav > li > a {
+  color: #04326D !important;
+  font-weight: 700 !important;
+}
+body.day-mode .elementskit-navbar-nav > li > a:hover {
+  color: #0038BD !important;
+}
+
+/* --- Footer --- */
+/* Force the entire footer to be Baby Blue so dark text is readable */
+body.day-mode .ekit-template-content-footer,
+body.day-mode .ekit-template-content-footer .elementor-section,
+body.day-mode .ekit-template-content-footer .e-con {
+  background-color: #97C6E0 !important; /* Baby Blue */
+}
+/* Ensure all text/links in the footer use the dark color */
+body.day-mode .ekit-template-content-footer *,
+body.day-mode .ekit-template-content-footer h1,
+body.day-mode .ekit-template-content-footer h2,
+body.day-mode .ekit-template-content-footer h3,
+body.day-mode .ekit-template-content-footer h4,
+body.day-mode .ekit-template-content-footer a,
+body.day-mode .ekit-template-content-footer p,
+body.day-mode .ekit-template-content-footer span {
+  color: #04326D !important;
+}
+/* Except the social icons might need specific handling, but we let them be dark blue too */
+
+
+/* --- Fix Wrapper Backgrounds --- */
+body.day-mode,
+body.day-mode .elementor-7308,
+body.day-mode .elementor-11,
+body.day-mode .elementor-127,
+body.day-mode .elementor-15,
+body.day-mode .ekit-template-content-markup,
+body.day-mode .elementor-location-header,
+body.day-mode .elementor-location-footer,
+body.day-mode [data-elementor-type="wp-page"] {
+  background-color: #B2BED6 !important;
+}
+
+body.day-mode .ekit-template-content-footer,
+body.day-mode .ekit-template-content-footer [data-elementor-type="wp-post"] {
+  background-color: #97C6E0 !important;
+}
