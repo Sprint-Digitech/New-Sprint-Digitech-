@@ -1,1 +1,17 @@
 /* Global styles cleared to avoid Tailwind conflicts */
+
+
+/* Reduce excessive spacing globally */
+.global-spacing-fix,
+.elementor-section {
+    padding-top: clamp(20px, 4vh, 50px) !important;
+    padding-bottom: clamp(20px, 4vh, 50px) !important;
+}
+.e-con {
+    padding-top: clamp(20px, 3vh, 40px) !important;
+    padding-bottom: clamp(20px, 3vh, 40px) !important;
+    --e-con-gap: 15px !important;
+}
+.elementor-widget-wrap {
+    gap: 15px !important;
+}
