@@ -388,7 +388,7 @@
 
 /* Custom Founder's Perspective Section Styles matching screenshots exactly */
 .custom-fnd-section {
-  background-color: #000000;
+  background-color: transparent;
   padding: 80px 20px;
   color: #ffffff;
   box-sizing: border-box;
